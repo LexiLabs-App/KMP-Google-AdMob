@@ -43,8 +43,12 @@ kotlin {
 
     android {
         namespace = "app.lexilabs.example.basic.ads"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
-        minSdk = libs.versions.android.minSdk.get().toInt()
+        compileSdk {
+            version = release(libs.versions.sdk.compile.major.get().toInt()) {
+                minorApiLevel = libs.versions.sdk.compile.minor.get().toInt()
+            }
+        }
+        minSdk = libs.versions.sdk.min.get().toInt()
         withHostTest {  }
         androidResources {
             enable = true
