@@ -1,5 +1,8 @@
 # Kotlin Multiplatform AdMob
 
+> [!CAUTION]
+> This project is no longer maintained. Please consider using the [Example embedded within LexiLabs Basic-Ads](https://github.com/lexilabs-app/basic-ads/tree/main/example) directly.
+
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.0.21-7f52ff.svg?style=flat&logo=kotlin)](https://kotlinlang.org)
 ![badge-android](http://img.shields.io/badge/platform-android-6EDB8D.svg?style=flat)
 ![badge-iOS](http://img.shields.io/badge/platform-iOS-6ED88D.svg?style=flat)
