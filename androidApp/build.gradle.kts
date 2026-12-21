@@ -5,12 +5,15 @@ plugins {
 
 android {
     namespace = "app.lexilabs.example.basic.ads"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
-
+    compileSdk {
+        version = release(libs.versions.sdk.compile.major.get().toInt()) {
+            minorApiLevel = libs.versions.sdk.compile.minor.get().toInt()
+        }
+    }
     defaultConfig {
         applicationId = "app.lexilabs.example.basic.ads"
-        minSdk = libs.versions.android.minSdk.get().toInt()
-        targetSdk = libs.versions.android.targetSdk.get().toInt()
+        minSdk = libs.versions.sdk.min.get().toInt()
+        targetSdk = libs.versions.sdk.target.get().toInt()
         versionCode = libs.versions.project.version.code.get().toInt()
         versionName = libs.versions.project.version.name.get()
     }

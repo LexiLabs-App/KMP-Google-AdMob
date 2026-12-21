@@ -7,13 +7,9 @@ plugins {
     alias(libs.plugins.jetbrains.kotlin.plugin.compose)
 }
 
-kotlin {
+val bundleId = "app.lexilabs.example.basic.ads"
 
-    // Disregards expect/actual warnings
-    // https://youtrack.jetbrains.com/issue/KT-61573
-    compilerOptions {
-        freeCompilerArgs.add("-Xexpect-actual-classes")
-    }
+kotlin {
 
     listOf(
         iosArm64(),
@@ -22,6 +18,10 @@ kotlin {
         iosTarget.binaries.framework {
             baseName = "ComposeApp"
             isStatic = true
+        }
+        // Required to use SwiftPM with XCFrameworks instead of Cocoapods
+        compilerOptions {
+            freeCompilerArgs.add("-Xbinary=bundleId=$bundleId")
         }
     }
 
@@ -42,9 +42,13 @@ kotlin {
     }
 
     android {
-        namespace = "app.lexilabs.example.basic.ads"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
-        minSdk = libs.versions.android.minSdk.get().toInt()
+        namespace = bundleId
+        compileSdk {
+            version = release(libs.versions.sdk.compile.major.get().toInt()) {
+                minorApiLevel = libs.versions.sdk.compile.minor.get().toInt()
+            }
+        }
+        minSdk = libs.versions.sdk.min.get().toInt()
         withHostTest {  }
         androidResources {
             enable = true
